@@ -16,11 +16,11 @@ import urllib.error
 import urllib.request
 
 
-def run(argv, timeout=3):
+def run(argv, timeout=3, env=None):
     try:
-        p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout)
+        p = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, env=env)
         return p.returncode, p.stdout
-    except (OSError, subprocess.TimeoutExpired):
+    except (OSError, subprocess.TimeoutExpired, UnicodeDecodeError):
         return None, ""
 
 
@@ -53,7 +53,11 @@ def artifact(path, execute=False):
             ("/Cellar/", "homebrew"), ("/auro-services/", "auro-service-runtime"),
             ("/Applications/", "app-bundle")) if token in str(target)), "unknown")
         if execute:
-            rc, text = run([str(p), "--version"])
+            if p.name == 'instabox':
+                env = {k: v for k, v in os.environ.items() if not k.startswith('INSTABOX_')}
+                rc, text = run([str(p), '--version'], env=dict(env, INSTABOX_NO_UPDATE_CHECK='1'))
+            else:
+                rc, text = run([str(p), "--version"])
             out.update(version=version(text), version_status="ok" if rc == 0 and version(text) else "unknown")
     except (OSError, KeyError):
         out["metadata_status"] = "unavailable"
@@ -152,9 +156,9 @@ def package(path):
 def collect():
     home = Path.home()
     tools = {}
-    for name in ("node", "portless", "caddy", "codex", "t3"):
+    for name in ("node", "portless", "caddy", "codex", "t3", "instabox"):
         path = shutil.which(name)
-        tools[name] = artifact(path, execute=name in ("node", "caddy", "codex")) if path else {"present": False}
+        tools[name] = artifact(path, execute=name in ("node", "caddy", "codex", "instabox")) if path else {"present": False}
     standalone = [artifact(home / suffix, execute=True) for suffix in (".local/bin/codex", ".codex/bin/codex")]
     services = {name: service(name, system=name == "caddy.service") for name in ("auro-portless.service", "t3code.service", "caddy.service")}
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:

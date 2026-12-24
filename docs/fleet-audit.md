@@ -32,3 +32,9 @@ Exit 0 means every requested Unix host inventory completed with matching identit
 - Mac app versions come from installed bundle plists, including `T3 Code (Alpha).app`. Bundle presence/version does not prove cask ownership or the version of a currently running desktop backend.
 
 No response bodies, raw command lines, complete configs, environment values, credentials or raw subprocess errors enter the report. Metadata filenames and versions are retained. The audit does not establish idle-work readiness, detect all parallel T3 backends, authorize updates, restart services, change routes, or repair authentication.
+
+## InstaBox CLI
+
+Unix inventory records the selected `instabox` path, owner and version with update checks off. No account or machine calls. For native Windows, check `Get-Command instabox` and `instabox --version` separately.
+
+Run `python3 -B dot_scripts/fleet_services/install_instabox.py` for a plan. Use `--apply` for a first install or exact-byte recheck. On Windows use `python.exe` with the same script and `versions.env`. Requires curl and the user's `.local/bin` on PATH. Update `INSTABOX_VERSION` and `INSTABOX_SHA512` together from the exact npm release and its `dist.integrity` (without `sha512-`). After checking ownership and idle state, add `--replace-sha256 OLD_DIGEST` for a different installed binary. An upgrade moves the existing binary to a private rollback directory before linking the new one, so the launcher is briefly absent. Keep the reported rollback file. After interruption or a failed final probe, check for competing owners and restore by renaming the verified backup into the empty slot or over the verified inactive replacement. Clear a stale `.instabox-install.lock` directory only after confirming no installer is running. Do not use `instabox update` or the npx bootstrap alongside this pin.

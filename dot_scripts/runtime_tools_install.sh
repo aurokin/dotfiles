@@ -126,3 +126,7 @@ fastlane --version || true
 beautysh --version || true
 http --version || true
 ranger --version || true
+
+# Bootstrap last: an existing different version needs a reviewed upgrade.
+# Never run the npm onboarding or install skills.
+python3 -B "$(dirname "$0")/fleet_services/install_instabox.py" --apply
