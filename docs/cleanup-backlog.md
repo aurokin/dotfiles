@@ -13,10 +13,8 @@ Findings from a repo review (2026-07-19), updated as items resolve.
   ~/.local/bin over the mise shim — run `make undogfood` in
   ~/code/tprompt when done, or the popup pins to the last dev build
   (a stale v0.5.1 copy shadowed v0.7.0 on koopa at activation).
-- **pass-cli session staleness**: 5 of 7 hosts had silently expired
-  sessions within days of bootstrap (2026-07-19 rollout). If it
-  persists, consider auto-running `secrets-bootstrap` on session
-  failure in the launcher or `secrets.zsh`.
+- **pass-cli session staleness**: DONE (2026-12-24). The secret wrappers in
+  `~/.dotfiles-private` repair stale sessions themselves.
 
 Done so far: deleted `fonts/` (install the Nerd Font via brew cask /
 nerd-fonts release instead); untracked + gitignored karabiner
