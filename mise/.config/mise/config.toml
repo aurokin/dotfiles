@@ -43,7 +43,7 @@ awscli = "latest"
 # Pinned (same minimum_release_age reason as trunkyard); bump the pin when
 # cutting a new diffwarden release. koopa opts out via MISE_DISABLE_TOOLS
 # (hosts/koopa.env.zsh) to keep its pnpm-linked dev build first on PATH.
-"npm:diffwarden" = "0.5.0"
+"npm:diffwarden" = { version = "0.6.0", allow_low_downloads = true }
 # Pinned (same minimum_release_age reason as trunkyard); ~/code/pi-setup
 # requires ^0.84.1. Drop the pin once "latest" catches up past 0.84.1.
 "npm:@earendil-works/pi-coding-agent" = "0.84.1"
